@@ -1,0 +1,39 @@
+.phase0 {
+  max-width: 640px;
+  margin: 80px auto;
+  padding: 0 24px;
+  font-family: system-ui, sans-serif;
+}
+
+.phase0 h1 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.on {
+  background: #2ecc71;
+}
+
+.dot.off {
+  background: #e74c3c;
+}
+
+.hint {
+  margin-top: 16px;
+  color: #888;
+  font-size: 0.9rem;
+}
