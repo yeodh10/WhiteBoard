@@ -21,6 +21,12 @@ const io = new Server(httpServer, {
 io.on("connection", (socket) => {
   console.log(`[connect] ${socket.id} (clients: ${io.engine.clientsCount})`);
 
+  // 새 도형 추가: 보낸 사람을 제외한 모두에게 그대로 중계한다.
+  socket.on("shape:add", (payload) => {
+    console.log(`[shape:add] from ${socket.id} -> ${payload?.shape?.id}`);
+    socket.broadcast.emit("shape:add", payload);
+  });
+
   socket.on("disconnect", (reason) => {
     console.log(`[disconnect] ${socket.id} (${reason})`);
   });

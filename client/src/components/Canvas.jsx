@@ -36,7 +36,8 @@ export default function Canvas({
   tool,
   color,
   shapes,
-  setShapes,
+  onCreateShape,
+  onMoveShape,
   selectedId,
   setSelectedId,
 }) {
@@ -81,7 +82,7 @@ export default function Canvas({
         const norm = normalize(current);
         // 클릭만 한 경우(너무 작은 도형)는 무시
         if (norm.width >= 3 || norm.height >= 3) {
-          setShapes((prev) => [...prev, norm]);
+          onCreateShape(norm);
           setSelectedId(norm.id);
         }
       }
@@ -101,9 +102,7 @@ export default function Canvas({
       x = node.x() - shape.width / 2;
       y = node.y() - shape.height / 2;
     }
-    setShapes((prev) =>
-      prev.map((s) => (s.id === shape.id ? { ...s, x, y } : s)),
-    );
+    onMoveShape(shape.id, x, y);
   }
 
   function renderShape(shape, isDraft = false) {
@@ -120,7 +119,7 @@ export default function Canvas({
         }
       },
       onDragEnd: (e) => handleDragEnd(e, shape),
-      stroke: isSelected ? "#111827" : undefined,
+      stroke: isSelected ? "#ffffff" : undefined,
       strokeWidth: isSelected ? 2 : 0,
     };
 

@@ -13,7 +13,8 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(git commit -q -m 'Phase 0: 프로젝트 셋업 + 소켓 연결 확인 *)",
-      "Bash(git commit -q -m 'Phase 1: 로컬 그리기 \\(사각형/원, 색상, 선택, 드래그 이동\\) *)"
+      "Bash(git commit -q -m 'Phase 1: 로컬 그리기 \\(사각형/원, 색상, 선택, 드래그 이동\\) *)",
+      "Bash(git commit -q -m 'Phase 2: 실시간 도형 추가 동기화 \\(shape:add\\) + 다크 테마 *)"
     ]
   }
 }

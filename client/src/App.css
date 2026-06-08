@@ -3,6 +3,7 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  background: #1e1e1e;
 }
 
 /* ===== 툴바 ===== */
@@ -13,8 +14,8 @@
   align-items: center;
   gap: 16px;
   padding: 0 16px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fafafa;
+  border-bottom: 1px solid #333;
+  background: #252526;
   font-family: system-ui, sans-serif;
   user-select: none;
 }
@@ -26,16 +27,16 @@
 
 .tool {
   padding: 6px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #3a3a3a;
   border-radius: 6px;
-  background: #fff;
+  background: #2d2d2e;
   cursor: pointer;
   font-size: 0.9rem;
-  color: #374151;
+  color: #d4d4d4;
 }
 
 .tool:hover {
-  background: #f3f4f6;
+  background: #383839;
 }
 
 .tool.active {
@@ -49,14 +50,14 @@
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: #9a9a9a;
 }
 
 .color-pick input[type="color"] {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid #d1d5db;
+  border: 1px solid #3a3a3a;
   border-radius: 6px;
   background: none;
   cursor: pointer;
@@ -71,7 +72,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #9a9a9a;
 }
 
 .conn .dot {
@@ -91,9 +92,9 @@
 /* ===== 캔버스 ===== */
 .stage {
   flex: 1;
-  background: #ffffff;
+  background: #1e1e1e;
   background-image:
-    linear-gradient(#f0f0f0 1px, transparent 1px),
-    linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+    linear-gradient(#2a2a2a 1px, transparent 1px),
+    linear-gradient(90deg, #2a2a2a 1px, transparent 1px);
   background-size: 24px 24px;
 }

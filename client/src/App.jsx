@@ -11,6 +11,7 @@ export default function App() {
   const [shapes, setShapes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
 
+  // 연결 상태
   useEffect(() => {
     function onConnect() {
       console.log("connected", socket.id);
@@ -32,6 +33,33 @@ export default function App() {
     };
   }, []);
 
+  // 원격에서 들어오는 도형 이벤트 수신
+  useEffect(() => {
+    function onRemoteAdd({ shape }) {
+      setShapes((prev) =>
+        prev.some((s) => s.id === shape.id) ? prev : [...prev, shape],
+      );
+    }
+
+    socket.on("shape:add", onRemoteAdd);
+    return () => {
+      socket.off("shape:add", onRemoteAdd);
+    };
+  }, []);
+
+  // 새 도형 생성: 로컬 반영 + 서버로 전송
+  function createShape(shape) {
+    setShapes((prev) => [...prev, shape]);
+    socket.emit("shape:add", { shape });
+  }
+
+  // 도형 이동: 일단 로컬만 (동기화는 Phase 3)
+  function moveShape(id, x, y) {
+    setShapes((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, x, y } : s)),
+    );
+  }
+
   return (
     <div className="app">
       <Toolbar
@@ -45,7 +73,8 @@ export default function App() {
         tool={tool}
         color={color}
         shapes={shapes}
-        setShapes={setShapes}
+        onCreateShape={createShape}
+        onMoveShape={moveShape}
         selectedId={selectedId}
         setSelectedId={setSelectedId}
       />
