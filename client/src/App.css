@@ -1,39 +1,99 @@
-.phase0 {
-  max-width: 640px;
-  margin: 80px auto;
-  padding: 0 24px;
-  font-family: system-ui, sans-serif;
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.phase0 h1 {
-  font-size: 1.6rem;
-  margin-bottom: 24px;
-}
-
-.status {
+/* ===== 툴바 ===== */
+.toolbar {
+  height: 52px;
+  flex: 0 0 52px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.1rem;
+  gap: 16px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+  font-family: system-ui, sans-serif;
+  user-select: none;
 }
 
-.dot {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
+.toolbar .tools {
+  display: flex;
+  gap: 6px;
+}
+
+.tool {
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.tool:hover {
+  background: #f3f4f6;
+}
+
+.tool.active {
+  background: #378add;
+  border-color: #378add;
+  color: #fff;
+}
+
+.color-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.color-pick input[type="color"] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.conn .dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
 }
 
-.dot.on {
+.conn.on .dot {
   background: #2ecc71;
 }
 
-.dot.off {
+.conn.off .dot {
   background: #e74c3c;
 }
 
-.hint {
-  margin-top: 16px;
-  color: #888;
-  font-size: 0.9rem;
+/* ===== 캔버스 ===== */
+.stage {
+  flex: 1;
+  background: #ffffff;
+  background-image:
+    linear-gradient(#f0f0f0 1px, transparent 1px),
+    linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+  background-size: 24px 24px;
 }
