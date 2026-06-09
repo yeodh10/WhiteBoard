@@ -37,6 +37,7 @@ export default function Canvas({
   color,
   shapes,
   onCreateShape,
+  onLiveMoveShape,
   onMoveShape,
   selectedId,
   setSelectedId,
@@ -90,18 +91,22 @@ export default function Canvas({
     });
   }
 
-  function handleDragEnd(e, shape) {
-    const node = e.target;
-    let x;
-    let y;
+  // Konva node 의 위치를 도형의 좌상단(x,y) 기준으로 환산한다.
+  // (Ellipse 는 node 위치가 중심점이므로 보정)
+  function nodeTopLeft(node, shape) {
     if (shape.kind === "rect") {
-      x = node.x();
-      y = node.y();
-    } else {
-      // Ellipse 의 node 위치는 중심점이므로 좌상단으로 환산
-      x = node.x() - shape.width / 2;
-      y = node.y() - shape.height / 2;
+      return { x: node.x(), y: node.y() };
     }
+    return { x: node.x() - shape.width / 2, y: node.y() - shape.height / 2 };
+  }
+
+  function handleDragMove(e, shape) {
+    const { x, y } = nodeTopLeft(e.target, shape);
+    onLiveMoveShape(shape.id, x, y);
+  }
+
+  function handleDragEnd(e, shape) {
+    const { x, y } = nodeTopLeft(e.target, shape);
     onMoveShape(shape.id, x, y);
   }
 
@@ -118,6 +123,7 @@ export default function Canvas({
           setSelectedId(shape.id);
         }
       },
+      onDragMove: (e) => handleDragMove(e, shape),
       onDragEnd: (e) => handleDragEnd(e, shape),
       stroke: isSelected ? "#ffffff" : undefined,
       strokeWidth: isSelected ? 2 : 0,

@@ -27,6 +27,17 @@ io.on("connection", (socket) => {
     socket.broadcast.emit("shape:add", payload);
   });
 
+  // 도형 이동/변경: 보낸 사람 제외 중계 (드래그 중 자주 호출됨)
+  socket.on("shape:update", (payload) => {
+    socket.broadcast.emit("shape:update", payload);
+  });
+
+  // 도형 삭제: 보낸 사람 제외 중계
+  socket.on("shape:delete", (payload) => {
+    console.log(`[shape:delete] from ${socket.id} -> ${payload?.id}`);
+    socket.broadcast.emit("shape:delete", payload);
+  });
+
   socket.on("disconnect", (reason) => {
     console.log(`[disconnect] ${socket.id} (${reason})`);
   });

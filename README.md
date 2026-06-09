@@ -40,7 +40,7 @@ npm run dev      # http://localhost:5173
 - [x] **Phase 0** — 프로젝트 셋업 + 소켓 연결 확인
 - [x] **Phase 1** — 로컬 그리기 (사각형/원, 색상, 선택, 드래그 이동)
 - [x] **Phase 2** — 실시간 동기화 (`shape:add`) + 다크 테마
-- [ ] Phase 3 — 이동/삭제 동기화 (`shape:update`, `shape:delete`)
+- [x] **Phase 3** — 이동/삭제 동기화 (`shape:update`, `shape:delete`)
 - [ ] Phase 4 — 방(room) + 신규 접속 동기화 (`canvas:sync`)
 - [ ] Phase 5 — 상태 저장 (선택)
 - [ ] Phase 6 — 다듬기 (커서, 접속자 목록, 툴바)
