@@ -46,4 +46,4 @@ npm run dev      # http://localhost:5173
 - [x] **Phase 3** — 이동/삭제 동기화 (`shape:update`, `shape:delete`)
 - [x] **Phase 4** — 방(room) + 신규 접속 동기화 (`canvas:sync`)
 - [x] **Phase 5** — 상태 저장 (`node:sqlite`, 서버 재시작 후에도 유지)
-- [ ] Phase 6 — 다듬기 (커서, 접속자 목록, 툴바)
+- [x] **Phase 6** — 다듬기 (실시간 커서, 접속자 목록·색상, 재연결 배너)

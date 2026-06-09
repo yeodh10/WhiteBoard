@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Stage, Layer, Rect, Ellipse } from "react-konva";
+import { Stage, Layer, Rect, Ellipse, Group, Circle, Text } from "react-konva";
 
 const TOOLBAR_HEIGHT = 52;
 
@@ -41,7 +41,12 @@ export default function Canvas({
   onMoveShape,
   selectedId,
   setSelectedId,
+  onCursorMove,
+  cursors = {},
+  users = [],
+  myId,
 }) {
+  const colorById = Object.fromEntries(users.map((u) => [u.id, u.color]));
   const [draft, setDraft] = useState(null);
   const drawing = useRef(false);
   const { w, h } = useWindowSize();
@@ -70,9 +75,13 @@ export default function Canvas({
   }
 
   function handleMouseMove(e) {
-    if (!drawing.current) return;
     const pos = e.target.getStage().getPointerPosition();
-    setDraft((d) => (d ? { ...d, width: pos.x - d.x, height: pos.y - d.y } : d));
+    if (!pos) return;
+    // 항상 내 커서 위치를 알린다(스로틀은 상위에서)
+    onCursorMove?.(pos.x, pos.y);
+    if (drawing.current) {
+      setDraft((d) => (d ? { ...d, width: pos.x - d.x, height: pos.y - d.y } : d));
+    }
   }
 
   function handleMouseUp() {
@@ -164,6 +173,26 @@ export default function Canvas({
       <Layer>
         {shapes.map((s) => renderShape(s))}
         {draft && renderShape(normalize(draft), true)}
+      </Layer>
+
+      {/* 다른 사람들의 커서 */}
+      <Layer listening={false}>
+        {Object.entries(cursors).map(([id, pos]) => {
+          if (id === myId) return null;
+          const c = colorById[id] || "#888888";
+          return (
+            <Group key={id} x={pos.x} y={pos.y}>
+              <Circle radius={6} fill={c} stroke="#1e1e1e" strokeWidth={1.5} />
+              <Text
+                text={id.slice(0, 4)}
+                x={10}
+                y={-4}
+                fontSize={11}
+                fill={c}
+              />
+            </Group>
+          );
+        })}
       </Layer>
     </Stage>
   );

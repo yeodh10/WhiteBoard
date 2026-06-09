@@ -18,7 +18,13 @@
       "Bash(git commit -q -m 'Phase 3: 이동/삭제 동기화 \\(shape:update, shape:delete\\) *)",
       "Bash(netstat -ano)",
       "Bash(node -e \"const {DatabaseSync}=require\\('node:sqlite'\\); const db=new DatabaseSync\\(':memory:'\\); db.exec\\('CREATE TABLE t\\(x\\)'\\); console.log\\('node:sqlite OK \\(no flag\\)'\\);\")",
-      "Bash(node --no-warnings index.js)"
+      "Bash(node --no-warnings index.js)",
+      "Bash(py --version)",
+      "Bash(where.exe python *)",
+      "Bash(where.exe py *)",
+      "Bash(winget --version)",
+      "Bash(winget source *)",
+      "Bash(winget install *)"
     ]
   }
 }

@@ -15,17 +15,27 @@ export default function App() {
   const [shapes, setShapes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
 
+  // presence(접속자) + 다른 사람 커서
+  const [users, setUsers] = useState([]);
+  const [cursors, setCursors] = useState({}); // socketId -> {x,y}
+  const [myId, setMyId] = useState(null);
+  const lastCursorSent = useRef(0);
+
   // 연결 상태 + 방 입장
   useEffect(() => {
     function onConnect() {
       console.log("connected", socket.id, "room:", room);
       setConnected(true);
+      setMyId(socket.id);
       // 연결(및 재연결)될 때마다 방에 입장
       socket.emit("join", { room });
     }
     function onDisconnect(reason) {
       console.log("disconnected", reason);
       setConnected(false);
+      // 끊기면 다른 사람 커서/접속자 정리 (재연결 시 다시 받음)
+      setCursors({});
+      setUsers([]);
     }
 
     socket.on("connect", onConnect);
@@ -59,16 +69,35 @@ export default function App() {
       setShapes((prev) => prev.filter((s) => s.id !== id));
       setSelectedId((cur) => (cur === id ? null : cur));
     }
+    function onPresence({ users: incoming }) {
+      setUsers(incoming);
+    }
+    function onCursorMove({ id, x, y }) {
+      setCursors((prev) => ({ ...prev, [id]: { x, y } }));
+    }
+    function onCursorLeave({ id }) {
+      setCursors((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
 
     socket.on("canvas:sync", onSync);
     socket.on("shape:add", onRemoteAdd);
     socket.on("shape:update", onRemoteUpdate);
     socket.on("shape:delete", onRemoteDelete);
+    socket.on("presence", onPresence);
+    socket.on("cursor:move", onCursorMove);
+    socket.on("cursor:leave", onCursorLeave);
     return () => {
       socket.off("canvas:sync", onSync);
       socket.off("shape:add", onRemoteAdd);
       socket.off("shape:update", onRemoteUpdate);
       socket.off("shape:delete", onRemoteDelete);
+      socket.off("presence", onPresence);
+      socket.off("cursor:move", onCursorMove);
+      socket.off("cursor:leave", onCursorLeave);
     };
   }, []);
 
@@ -109,6 +138,14 @@ export default function App() {
     socket.emit("shape:delete", { id });
   }
 
+  // 내 커서 위치 전송 (약 25fps 로 스로틀)
+  function reportCursor(x, y) {
+    const now = Date.now();
+    if (now - lastCursorSent.current < 40) return;
+    lastCursorSent.current = now;
+    socket.emit("cursor:move", { x, y });
+  }
+
   return (
     <div className="app">
       <Toolbar
@@ -118,7 +155,14 @@ export default function App() {
         setColor={setColor}
         connected={connected}
         room={room}
+        users={users}
+        myId={myId}
       />
+      {!connected && (
+        <div className="reconnect-banner">
+          연결이 끊겼습니다 — 자동으로 재연결 중…
+        </div>
+      )}
       <Canvas
         tool={tool}
         color={color}
@@ -128,6 +172,10 @@ export default function App() {
         onMoveShape={moveShape}
         selectedId={selectedId}
         setSelectedId={setSelectedId}
+        onCursorMove={reportCursor}
+        cursors={cursors}
+        users={users}
+        myId={myId}
       />
     </div>
   );

@@ -67,6 +67,43 @@
   flex: 1;
 }
 
+.presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #252526;
+  box-shadow: 0 0 0 1px #3a3a3a;
+}
+
+.avatar.me {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.presence-count {
+  margin-left: 4px;
+  font-size: 0.8rem;
+  color: #9a9a9a;
+}
+
+.reconnect-banner {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #1e1e1e;
+  background: #f59e0b;
+}
+
 .room {
   font-size: 0.8rem;
   color: #9a9a9a;

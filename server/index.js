@@ -34,6 +34,34 @@ function getRoom(roomId) {
   return rooms.get(roomId);
 }
 
+// ===== 방별 접속자(presence) =====
+// roomId -> Map(socketId -> { id, color })
+const presence = new Map();
+const PALETTE = [
+  "#ef4444",
+  "#f59e0b",
+  "#10b981",
+  "#3b82f6",
+  "#8b5cf6",
+  "#ec4899",
+  "#14b8a6",
+  "#f97316",
+];
+
+function getPresence(roomId) {
+  if (!presence.has(roomId)) presence.set(roomId, new Map());
+  return presence.get(roomId);
+}
+
+function pickColor(pres) {
+  const used = new Set([...pres.values()].map((u) => u.color));
+  return PALETTE.find((c) => !used.has(c)) || PALETTE[pres.size % PALETTE.length];
+}
+
+function broadcastPresence(roomId) {
+  io.to(roomId).emit("presence", { users: [...getPresence(roomId).values()] });
+}
+
 io.on("connection", (socket) => {
   console.log(`[connect] ${socket.id} (clients: ${io.engine.clientsCount})`);
 
@@ -45,7 +73,23 @@ io.on("connection", (socket) => {
 
     const store = getRoom(roomId);
     socket.emit("canvas:sync", { shapes: [...store.values()] });
+
+    // 접속자 등록 + 색상 배정
+    const pres = getPresence(roomId);
+    const me = { id: socket.id, color: pickColor(pres) };
+    pres.set(socket.id, me);
+    socket.data.color = me.color;
+    socket.emit("you", me);
+    broadcastPresence(roomId);
+
     console.log(`[join] ${socket.id} -> room "${roomId}" (shapes: ${store.size})`);
+  });
+
+  // 커서 위치: 같은 방의 나머지에게 중계
+  socket.on("cursor:move", ({ x, y }) => {
+    const roomId = socket.data.room;
+    if (!roomId) return;
+    socket.to(roomId).emit("cursor:move", { id: socket.id, x, y });
   });
 
   // 새 도형 추가: 상태에 저장 + 같은 방의 나머지에게 중계
@@ -81,6 +125,12 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", (reason) => {
+    const roomId = socket.data.room;
+    if (roomId && presence.has(roomId)) {
+      getPresence(roomId).delete(socket.id);
+      socket.to(roomId).emit("cursor:leave", { id: socket.id });
+      broadcastPresence(roomId);
+    }
     console.log(`[disconnect] ${socket.id} (${reason})`);
   });
 });
