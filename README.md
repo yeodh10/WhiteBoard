@@ -27,8 +27,9 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
-브라우저에서 http://localhost:5173 을 열면 상단에 "서버 연결: connected" 가 뜨고,
-개발자 콘솔에 `connected <socket id>` 로그가 찍힌다.
+브라우저에서 http://localhost:5173 을 열면 자동으로 `/board/<랜덤id>` 방으로 들어간다.
+**같은 URL을 다른 창/사람과 공유하면 같은 방에서 실시간 협업**이 된다.
+새로 들어온 사람은 `canvas:sync`로 현재 도형 상태를 즉시 받아온다.
 
 ## 환경 변수 (선택)
 
@@ -41,6 +42,6 @@ npm run dev      # http://localhost:5173
 - [x] **Phase 1** — 로컬 그리기 (사각형/원, 색상, 선택, 드래그 이동)
 - [x] **Phase 2** — 실시간 동기화 (`shape:add`) + 다크 테마
 - [x] **Phase 3** — 이동/삭제 동기화 (`shape:update`, `shape:delete`)
-- [ ] Phase 4 — 방(room) + 신규 접속 동기화 (`canvas:sync`)
+- [x] **Phase 4** — 방(room) + 신규 접속 동기화 (`canvas:sync`)
 - [ ] Phase 5 — 상태 저장 (선택)
 - [ ] Phase 6 — 다듬기 (커서, 접속자 목록, 툴바)

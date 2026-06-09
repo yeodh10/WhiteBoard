@@ -67,6 +67,15 @@
   flex: 1;
 }
 
+.room {
+  font-size: 0.8rem;
+  color: #9a9a9a;
+  font-family: ui-monospace, Consolas, monospace;
+  padding: 3px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+}
+
 .conn {
   display: inline-flex;
   align-items: center;

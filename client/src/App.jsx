@@ -1,21 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { socket } from "./socket";
+import { getRoomId } from "./room";
 import Toolbar from "./components/Toolbar";
 import Canvas from "./components/Canvas";
 import "./App.css";
 
 export default function App() {
+  const roomRef = useRef(getRoomId());
+  const room = roomRef.current;
+
   const [connected, setConnected] = useState(socket.connected);
   const [tool, setTool] = useState("select"); // select | rect | circle
   const [color, setColor] = useState("#378ADD");
   const [shapes, setShapes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
 
-  // 연결 상태
+  // 연결 상태 + 방 입장
   useEffect(() => {
     function onConnect() {
-      console.log("connected", socket.id);
+      console.log("connected", socket.id, "room:", room);
       setConnected(true);
+      // 연결(및 재연결)될 때마다 방에 입장
+      socket.emit("join", { room });
     }
     function onDisconnect(reason) {
       console.log("disconnected", reason);
@@ -31,10 +37,14 @@ export default function App() {
       socket.off("disconnect", onDisconnect);
       socket.disconnect();
     };
-  }, []);
+  }, [room]);
 
   // 원격에서 들어오는 도형 이벤트 수신
   useEffect(() => {
+    function onSync({ shapes: incoming }) {
+      // 신규 접속 시 방의 전체 상태로 교체
+      setShapes(incoming);
+    }
     function onRemoteAdd({ shape }) {
       setShapes((prev) =>
         prev.some((s) => s.id === shape.id) ? prev : [...prev, shape],
@@ -50,10 +60,12 @@ export default function App() {
       setSelectedId((cur) => (cur === id ? null : cur));
     }
 
+    socket.on("canvas:sync", onSync);
     socket.on("shape:add", onRemoteAdd);
     socket.on("shape:update", onRemoteUpdate);
     socket.on("shape:delete", onRemoteDelete);
     return () => {
+      socket.off("canvas:sync", onSync);
       socket.off("shape:add", onRemoteAdd);
       socket.off("shape:update", onRemoteUpdate);
       socket.off("shape:delete", onRemoteDelete);
@@ -105,6 +117,7 @@ export default function App() {
         color={color}
         setColor={setColor}
         connected={connected}
+        room={room}
       />
       <Canvas
         tool={tool}

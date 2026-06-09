@@ -4,7 +4,14 @@ const TOOLS = [
   { id: "circle", label: "원" },
 ];
 
-export default function Toolbar({ tool, setTool, color, setColor, connected }) {
+export default function Toolbar({
+  tool,
+  setTool,
+  color,
+  setColor,
+  connected,
+  room,
+}) {
   return (
     <div className="toolbar">
       <div className="tools">
@@ -30,6 +37,8 @@ export default function Toolbar({ tool, setTool, color, setColor, connected }) {
       </label>
 
       <span className="spacer" />
+
+      {room && <span className="room">방: {room}</span>}
 
       <span className={connected ? "conn on" : "conn off"}>
         <span className="dot" />
