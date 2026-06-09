@@ -33,8 +33,10 @@ npm run dev      # http://localhost:5173
 
 ## 환경 변수 (선택)
 
-- 서버: `PORT`(기본 3001), `CLIENT_ORIGIN`(기본 http://localhost:5173)
+- 서버: `PORT`(기본 3001), `CLIENT_ORIGIN`(기본 http://localhost:5173), `DB_PATH`(기본 server/whiteboard.db)
 - 클라이언트: `VITE_SERVER_URL`(기본 http://localhost:3001)
+
+> 도형은 `node:sqlite`로 `server/whiteboard.db`에 저장되어 서버를 재시작해도 유지된다.
 
 ## 진행 상황
 
@@ -43,5 +45,5 @@ npm run dev      # http://localhost:5173
 - [x] **Phase 2** — 실시간 동기화 (`shape:add`) + 다크 테마
 - [x] **Phase 3** — 이동/삭제 동기화 (`shape:update`, `shape:delete`)
 - [x] **Phase 4** — 방(room) + 신규 접속 동기화 (`canvas:sync`)
-- [ ] Phase 5 — 상태 저장 (선택)
+- [x] **Phase 5** — 상태 저장 (`node:sqlite`, 서버 재시작 후에도 유지)
 - [ ] Phase 6 — 다듬기 (커서, 접속자 목록, 툴바)

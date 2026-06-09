@@ -2,6 +2,7 @@ import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import cors from "cors";
+import { loadRoomShapes, saveShape, removeShape } from "./db.js";
 
 // Phase 4: 방(room) + canvas:sync 지원
 const PORT = process.env.PORT || 3001;
@@ -24,7 +25,12 @@ const io = new Server(httpServer, {
 const rooms = new Map();
 
 function getRoom(roomId) {
-  if (!rooms.has(roomId)) rooms.set(roomId, new Map());
+  if (!rooms.has(roomId)) {
+    // 메모리에 없으면 DB 에서 불러와 캐시한다.
+    const map = new Map();
+    for (const shape of loadRoomShapes(roomId)) map.set(shape.id, shape);
+    rooms.set(roomId, map);
+  }
   return rooms.get(roomId);
 }
 
@@ -47,6 +53,7 @@ io.on("connection", (socket) => {
     const roomId = socket.data.room;
     if (!roomId || !payload?.shape) return;
     getRoom(roomId).set(payload.shape.id, payload.shape);
+    saveShape(roomId, payload.shape);
     socket.to(roomId).emit("shape:add", payload);
   });
 
@@ -56,7 +63,11 @@ io.on("connection", (socket) => {
     if (!roomId || !payload?.id) return;
     const store = getRoom(roomId);
     const existing = store.get(payload.id);
-    if (existing) store.set(payload.id, { ...existing, ...payload });
+    if (existing) {
+      const merged = { ...existing, ...payload };
+      store.set(payload.id, merged);
+      saveShape(roomId, merged);
+    }
     socket.to(roomId).emit("shape:update", payload);
   });
 
@@ -65,6 +76,7 @@ io.on("connection", (socket) => {
     const roomId = socket.data.room;
     if (!roomId || !payload?.id) return;
     getRoom(roomId).delete(payload.id);
+    removeShape(roomId, payload.id);
     socket.to(roomId).emit("shape:delete", payload);
   });
 

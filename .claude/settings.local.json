@@ -16,7 +16,9 @@
       "Bash(git commit -q -m 'Phase 1: 로컬 그리기 \\(사각형/원, 색상, 선택, 드래그 이동\\) *)",
       "Bash(git commit -q -m 'Phase 2: 실시간 도형 추가 동기화 \\(shape:add\\) + 다크 테마 *)",
       "Bash(git commit -q -m 'Phase 3: 이동/삭제 동기화 \\(shape:update, shape:delete\\) *)",
-      "Bash(netstat -ano)"
+      "Bash(netstat -ano)",
+      "Bash(node -e \"const {DatabaseSync}=require\\('node:sqlite'\\); const db=new DatabaseSync\\(':memory:'\\); db.exec\\('CREATE TABLE t\\(x\\)'\\); console.log\\('node:sqlite OK \\(no flag\\)'\\);\")",
+      "Bash(node --no-warnings index.js)"
     ]
   }
 }
