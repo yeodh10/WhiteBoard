@@ -4,3 +4,9 @@ dist/
 *.log
 whiteboard.db
 whiteboard.db-*
+
+# 프리뷰/런처 산출물 (저장소 혼입 방지 — 파일 자체는 삭제하지 않음)
+.preview-*.db
+.preview-*.db-*
+preview-*launch*.js
+.claude/launch.json
